@@ -3,7 +3,6 @@ export default function AsistenciaPage() {
     <iframe
       src="https://nodo.cc.gob.ar/asistencia/"
       title="QR Asistencia"
-      scrolling="no"
       className="fixed inset-0 z-0 h-screen w-screen border-0 bg-white"
     />
   )
