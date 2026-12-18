@@ -2,12 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Armchair, CalendarDays } from "lucide-react"
+import { Armchair, CalendarDays, Monitor, QrCode } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navItems = [
   { label: "Coworking",  href: "/",           icon: Armchair     },
   { label: "Calendario", href: "/calendario", icon: CalendarDays },
+  { label: "Asistencia", href: "/asistencia", icon: QrCode       },
+  { label: "Pantallas",  href: "/pantallas",  icon: Monitor      },
 ]
 
 const isItemActive = (pathname: string, href: string) =>
@@ -20,6 +22,8 @@ const isItemActive = (pathname: string, href: string) =>
  */
 export function BottomNavbar() {
   const pathname = usePathname()
+  if (pathname.startsWith("/pantalla/")) return null
+
   const activeIndex = navItems.findIndex((item) => isItemActive(pathname, item.href))
 
   return (
